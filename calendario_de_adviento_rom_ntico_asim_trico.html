@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Adviento para Mi Amor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Great Vibes -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7ede2;
+            color: #4a3525;
+            overflow-x: hidden;
+        }
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Estilos navideños asimétricos estilo scrapbook */
+        .card-red {
+            background: linear-gradient(135deg, #9b2226 0%, #ae2012 100%);
+            color: #ffffff;
+        }
+        .card-green {
+            background: linear-gradient(135deg, #2d6a4f 0%, #386641 100%);
+            color: #ffffff;
+        }
+        .card-cream {
+            background: linear-gradient(135deg, #f4f1de 0%, #ede0d4 100%);
+            color: #3d405b;
+            border: 2px dashed #bc6c25;
+        }
+        .card-gold {
+            background: linear-gradient(135deg, #dda15e 0%, #bc6c25 100%);
+            color: #ffffff;
+        }
+        /* Animación suave de apertura de carta */
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-animation {
+            animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Personalización de scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4a373;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bc6c25;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-rose-200">
+
+    <!-- PANTALLA 1: SOBRE NAVIDEÑO DE INICIO -->
+    <div id="welcome-screen" class="fixed inset-0 bg-[#f7ede2] z-50 flex flex-col items-center justify-center p-4 transition-opacity duration-700">
+        <div class="text-center mb-6">
+            <h1 class="font-script text-5xl md:text-7xl text-[#9b2226] mb-2 drop-shadow-sm">Feliz Navidad Amor</h1>
+            <p class="text-sm md:text-base text-[#6b705c] tracking-wider font-medium">Un regalo especial para ti</p>
+        </div>
+
+        <!-- Tarjeta / Sobre con Sello de Cera -->
+        <div onclick="openCalendar()" class="relative bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 border-4 border-rose-100 cursor-pointer transform hover:scale-105 transition duration-300 group text-center">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#9b2226_1px,transparent_1px)] [background-size:16px_16px] rounded-3xl pointer-events-none"></div>
+            
+            <div class="mb-6 flex justify-center">
+                <div class="w-32 h-32 rounded-full bg-rose-50 flex items-center justify-center border-4 border-rose-200 shadow-inner group-hover:bg-rose-100 transition">
+                    <i class="fas fa-envelope-open-text text-5xl text-[#ae2012]"></i>
+                </div>
+            </div>
+
+            <h3 class="font-script text-4xl text-[#9b2226] mb-2">Calendario de Adviento</h3>
+            <p class="text-xs text-gray-500 mb-6 px-4">24 días, 24 cartas para sonreír antes de Navidad.<br>Abre una puerta cada día.</p>
+
+            <div class="inline-flex items-center gap-2 bg-[#9b2226] text-white px-6 py-3 rounded-full font-semibold shadow-lg group-hover:bg-[#bb3e03] transition">
+                <i class="fas fa-hand-pointer animate-bounce"></i>
+                <span>Toca para abrir tu regalo</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: CALENDARIO DE ADVIENTO PRINCIPAL CON DISEÑO ASIMÉTRICO -->
+    <div id="main-app" class="flex flex-col min-h-screen justify-between opacity-0 transition-opacity duration-700 pointer-events-none">
+        
+        <!-- Encabezado del Calendario -->
+        <header class="w-full py-6 text-center px-4 z-10 bg-white/60 backdrop-blur-md border-b border-rose-100 shadow-sm">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="font-script text-4xl md:text-5xl text-[#9b2226]">Calendario de Adviento</h2>
+                <p class="text-xs md:text-sm text-[#6b705c] tracking-widest uppercase font-medium mt-1">Diciembre de 2026 • 24 razones para amarte</p>
+            </div>
+        </header>
+
+        <!-- Cuadrícula Asimétrica Estilo Scrapbook -->
+        <main class="w-full max-w-5xl mx-auto px-4 py-8 z-10 flex-grow">
+            <div id="calendar-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4 auto-rows-[120px]">
+                <!-- Generado dinámicamente con asimetría -->
+            </div>
+        </main>
+
+        <!-- Pie de página -->
+        <footer class="w-full text-center py-6 text-xs text-[#8d6e63] bg-[#f0dfd0]/50 border-t border-[#e6ccb2]">
+            Hecho con todo el amor del mundo para el novio más maravilloso. 🎄❤️
+        </footer>
+    </div>
+
+    <!-- MODAL DE CARTA EMOTIVA -->
+    <div id="letter-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-xl max-h-[85vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col modal-animation relative border-2 border-rose-200">
+            
+            <!-- Cabecera de la carta -->
+            <div class="bg-gradient-to-r from-[#9b2226] to-[#ae2012] text-white p-6 text-center relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-white/80 hover:text-white w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="inline-block bg-white/20 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-1 text-rose-100">Día <span id="modal-day-num">1</span> de Diciembre</div>
+                <h3 id="modal-title" class="font-script text-3xl md:text-4xl text-rose-100">Título de la carta</h3>
+            </div>
+
+            <!-- Cuerpo de la carta (Largo y emotivo) -->
+            <div class="p-6 md:p-8 overflow-y-auto flex-grow bg-gradient-to-b from-white to-[#fff8f6]">
+                <div class="text-center mb-6 text-[#ae2012]">
+                    <i class="fas fa-envelope-open-text text-4xl animate-bounce"></i>
+                </div>
+                <div id="modal-text" class="text-gray-700 leading-relaxed text-justify space-y-4 text-base md:text-lg font-light">
+                    <!-- Texto de la carta -->
+                </div>
+                <div class="mt-8 text-center pt-4 border-t border-rose-100">
+                    <p class="font-script text-2xl text-[#9b2226]">Te amo con todo mi corazón.</p>
+                </div>
+            </div>
+
+            <!-- Pie del modal (Navegación) -->
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 flex justify-between items-center">
+                <button onclick="navigateDay(-1)" class="px-4 py-2 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300 transition text-sm font-medium flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i><span>Anterior</span>
+                </button>
+                <span class="text-xs text-gray-400 font-medium">Diciembre 2026</span>
+                <button onclick="navigateDay(1)" class="px-4 py-2 rounded-xl bg-[#ae2012] text-white hover:bg-[#9b2226] transition text-sm font-medium flex items-center gap-2">
+                    <span>Siguiente</span><i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE BLOQUEO POR FECHA EXACTO -->
+    <div id="locked-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center modal-animation relative border-2 border-rose-200">
+            <button onclick="closeLockedModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="w-20 h-20 bg-rose-50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#9b2226] border-2 border-rose-100 shadow-inner">
+                <i class="fas fa-lock text-3xl"></i>
+            </div>
+            
+            <h3 id="locked-day-title" class="font-script text-3xl text-[#9b2226] mb-1">1 de diciembre</h3>
+            <p id="locked-subtitle" class="text-base font-bold text-gray-800 mb-2">Vuelve el 1 de diciembre</p>
+            <p class="text-xs text-gray-500 mb-6 bg-rose-50/50 p-3 rounded-xl border border-rose-100">Esta sorpresa todavía no se puede abrir.</p>
+
+            <button onclick="closeLockedModal()" class="w-full bg-[#9b2226] hover:bg-[#ae2012] text-white py-3 rounded-xl font-semibold transition shadow">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script>
+        // Base de datos completa con 24 cartas largas, profundas y sumamente emotivas
+        const adventCards = [
+            { day: 1, title: "El inicio de mi mes favorito", icon: "fa-heart", type: "card-red", span: "col-span-1 row-span-1", text: "Mi amor, hoy arranca oficialmente diciembre, pero para mí, cada día del año a tu lado ya se siente como una fiesta. Desde el momento en que llegaste a mi vida, transformaste los días grises en destellos de colores cálidos. Hoy abrimos la primera casilla de este calendario y quiero aprovechar para darte las gracias por existir. Gracias por tus abrazos que curan cualquier mal, por tus risas que son mi sonido favorito en el mundo y por ser ese refugio seguro al que siempre quiero volver. Eres, sin duda, el mejor regalo que la vida me pudo dar." },
+            { day: 2, title: "Tu sonrisa ilumina mi mundo", icon: "fa-sun", type: "card-green", span: "col-span-1 row-span-2", text: "A veces te quedas mirándome distraído y no sabes el torbellino de emociones hermosas que causas en mi interior. Hoy quiero hablarte de tu sonrisa. No hay paisaje, ni luz de Navidad, ni estrella en el firmamento que se compare con el brillo que se dibuja en tus ojos cuando estás feliz. Verte sonreír es mi mayor logro y mi paz mental. Prometo hacer todo lo que esté en mis manos para cuidar esa sonrisa cada día de nuestras vidas, porque verte feliz es lo único que realmente me importa." },
+            { day: 3, title: "Nuestros pequeños grandes momentos", icon: "fa-coffee", type: "card-cream", span: "col-span-1 row-span-1", text: "Pensando en ti recordé nuestros momentos más simples: sentarnos a hablar de nada y de todo, tomar un café compartiendo una misma taza, caminar de la mano sin prisa por la calle o simplemente estar en silencio en la misma habitación sabiendo que el otro está ahí. Esas pequeñas rutinas cotidianas se han convertido en los tesoros más grandes de mi alma. Contigo entendí que la felicidad no se encuentra en las grandes hazañas, sino en los instantes más ordinarios convertidos en magia pura gracias a tu compañía." },
+            { day: 4, title: "La paz que encontré en tus brazos", icon: "fa-shield-heart", type: "card-gold", span: "col-span-2 row-span-1", text: "El mundo exterior a veces puede ser ruidoso, cansado y abrumador, pero basta con que me abraces fuerte para que todo el caos exterior se desvanezca por completo. En tus brazos encontré mi casa, mi lugar seguro en el universo. Apoyar mi cabeza en tu pecho y escuchar los latidos de tu corazón es la melodía más reconfortante que existe. Gracias por ser mi paz cuando todo lo demás es tempestad, por protegerme con tu ternura y por hacerme sentir tan infinitamente amada y segura." },
+            { day: 5, title: "Tu bondad y nobleza de corazón", icon: "fa-hands-holding-heart", type: "card-red", span: "col-span-1 row-span-1", text: "Una de las cosas que más admiro profundamente de ti es tu hermosa alma. Tienes un corazón tan noble, generoso y lleno de empatía que me inspira a ser una mejor persona cada día. Veo cómo tratas a los demás, cómo te preocupas por los tuyos y la pasión con la que persigues tus sueños, y no puedo evitar sentir un orgullo inmenso de poder llamarte mi novio. Eres un hombre extraordinario, con una bondad que brilla con luz propia y que deja una huella imborrable en todos los que te conocen." },
+            { day: 6, title: "Gracias por tu paciencia infinita", icon: "fa-hourglass-half", type: "card-green", span: "col-span-1 row-span-2", text: "Sé que a veces puedo ser un poco terca, impaciente o compleja, y sin embargo, ahí estás tú, con esa paciencia infinita y esa calma inquebrantable para abrazarme y decirme que todo va a estar bien. Gracias por no soltar mi mano ni siquiera en mis días más difíciles, cuando ni yo misma me entiendo. Tu comprensión y tu amor incondicional son un bálsamo para mi corazón. Gracias por quererme incluso en mis imperfecciones y por enseñarme el verdadero significado del amor paciente." },
+            { day: 7, title: "Nuestras risas y locuras compartidas", icon: "fa-face-laugh-beam", type: "card-cream", span: "col-span-1 row-span-1", text: "No hay nadie en este planeta con quien me ría tanto como contigo. Con vos puedo ser 100% yo misma, sin máscaras, sin miedo al qué dirán, haciendo tonterías, cantando desafinada en el auto o riéndonos de chistes internos que solo nosotros entendemos. Esas carcajadas que me arrancas hasta que me duele el estómago son de mis cosas favoritas en la vida. Gracias por llenar mis días de alegría genuina y por recordarme que la vida es mucho más bonita cuando se comparte con humor y ligereza." },
+            { day: 8, title: "El orgullo que siento de ti", icon: "fa-trophy", type: "card-gold", span: "col-span-1 row-span-1", text: "Quiero aprovechar este día para decirte lo sumamente orgullosa que estoy del hombre en el que te has convertido. Veo tu esfuerzo diario, tu dedicación, cómo te levantas ante cada obstáculo sin rendirte, y se me hincha el pecho de admiración. Eres un luchador incansable, alguien con un talento y un potencial enorme. Quiero que sepas que estaré siempre en tu esquina, aplaudiendo tus triunfos más grandes y sosteniéndote en cada tropiezo. Eres mi orgullo más grande." },
+            { day: 9, title: "La magia de tu mirada", icon: "fa-eye", type: "card-red", span: "col-span-2 row-span-1", text: "Dicen que los ojos son las ventanas del alma, y cuando miro fijamente a los tuyos, puedo ver un universo entero de amor, sinceridad y ternura devuelta hacia mí. Tus ojos tienen el poder de calmar mis miedos más profundos con una sola mirada. En ellos encuentro refugio, complicidad y una promesa silenciosa de que estamos juntos en esto. No importa el lugar ni el momento, perder la mirada en tus ojos es, sin duda, uno de los espectáculos más hermosos de mi vida." },
+            { day: 10, title: "Un tercio del camino juntos", icon: "fa-gift", type: "card-green", span: "col-span-1 row-span-1", text: "¡Ya llevamos 10 días abriendo este calendario y mi corazón está desbordado de amor! Llegar a este punto me hace reflexionar sobre todo lo bonito que hemos construido. Cada recuerdo juntos es una página dorada en la historia de mi vida. Gracias por regalarme tu tiempo, tu cariño y tu presencia. Si estos 10 días de recordarte cuánto te amo se sienten tan mágicos, no me imagino lo maravilloso que será el resto de nuestras vidas compartiendo caminos." },
+            { day: 11, title: "Tu apoyo incondicional en mis metas", icon: "fa-mountain", type: "card-cream", span: "col-span-1 row-span-2", text: "Nunca podré agradecerte lo suficiente por la forma en que impulsas mis sueños. Cuando dudo de mí misma, tú crees en mí con una convicción tan firme que terminas contagiándome tu seguridad. Me escuchas hablar de mis proyectos más locos con los ojos brillantes y siempre buscas la manera de apoyarme. Gracias por no ser un ancla, sino las alas que me ayudan a volar más alto. Contigo a mi lado siento que puedo comerme el mundo entero." },
+            { day: 12, title: "A mitad de diciembre, a mitad de mi corazón", icon: "fa-star", type: "card-gold", span: "col-span-1 row-span-1", text: "Hoy estamos a mitad de mes y mi mente no deja de pensar en ti ni un solo segundo. Estás en mis pensamientos al despertar por la mañana y eres lo último que cruza por mi mente antes de dormir. Eres ese pensamiento constante que me hace sonreír sola en medio de la calle. Qué afortunada soy de tener a alguien que ocupa un espacio tan grande y hermoso en mi cabeza y en mi corazón. Te amo más de lo que las palabras pueden expresar." },
+            { day: 13, title: "Los detalles pequeños que enamoran", icon: "fa-feather", type: "card-red", span: "col-span-1 row-span-1", text: "Lo que más valoro de ti no son los grandes gestos, sino los pequeños detalles diarios: un mensaje inesperado preguntándome cómo estoy, acordarte de algo que te conté hace semanas, traerme mi café favorito o arroparte cuando tengo frío. Esos gestos tan genuinos demuestran el tamaño de tu corazón y el amor tan sincero que me tienes. Gracias por cuidar cada pequeño detalle de nuestra relación con tanta dulzura y dedicación." },
+            { day: 14, title: "Tu voz y tus mensajes que alegran el día", icon: "fa-microphone-lines", type: "card-green", span: "col-span-2 row-span-1", text: "No importa cuán pesado o cansado haya sido mi día, escuchar tu voz al teléfono o leer un mensaje tuyo tiene el superpoder de cambiar mi humor por completo. Tu voz es cálida, cercana y me transmite una tranquilidad inmensa. Me encanta escucharte hablar de lo que te apasiona, tus ocurrencias y tus anécdotas. Eres mi cable a tierra favorito y el sonido más dulce que mis oídos pueden recibir cada día." },
+            { day: 15, title: "El refugio de tus abrazos", icon: "fa-people-hugging", type: "card-cream", span: "col-span-1 row-span-1", text: "Si tuviera que elegir un solo lugar en el mundo donde quedarme a vivir para siempre, sin duda elegiría tus brazos. Cuando me abrazas fuerte, siento que encajamos a la perfección, como si el universo entero se acomodara en su sitio exacto. En ese abrazo desaparecen las dudas, los miedos y el cansancio. Gracias por envolverme en tu calor y hacerme sentir tan protegida, amada y valorada. Eres mi lugar favorito en la tierra." },
+            { day: 16, title: "Tu inteligencia y tu hermosa mente", icon: "fa-brain", type: "card-gold", span: "col-span-1 row-span-2", text: "Adoro profundamente tu intelecto y la forma en que ves y analizas el mundo. Me encanta conversar contigo horas y horas sobre cualquier tema, aprender de ti y escuchar tus puntos de vista. Tienes una mente brillante, curiosa y creativa que siempre me sorprende y me reta a pensar diferente. Hablar contigo nunca es aburrido; al contrario, es un festín para el alma. Gracias por estimular mi mente y cautivarme con tu inteligencia." },
+            { day: 17, title: "Nuestros planes y sueños a futuro", icon: "fa-map-location-dot", type: "card-red", span: "col-span-1 row-span-1", text: "Me emociona muchísimo pensar en el futuro y saber que estás en él. Cuando imagino los próximos años, los viajes que haremos, las risas que nos faltan por reír y los proyectos por cumplir, mi corazón se llena de una ilusión inmensa. Saber que construimos un camino juntos, paso a paso, con bases sólidas de amor y respeto, me da una paz infinita. Gracias por incluirme en tus sueños y por dejarme ser parte de tu vida a largo plazo." },
+            { day: 18, title: "Tu forma de cuidar de mí", icon: "fa-hand-holding-medical", type: "card-green", span: "col-span-1 row-span-1", text: "La manera en que cuides de mí cuando estoy enferma, cansada o triste es una de las muestras de amor más puras que he conocido. Estás atento a cada detalle, buscas cómo consentirme, me das medicina con amor y te aseguras de que esté bien. Esa ternura y protección con la que me tratas me demuestra el hombre tan maravilloso y noble que eres. Gracias por cuidar de mi corazón y de mi bienestar como si fuera lo más valioso del mundo." },
+            { day: 19, title: "Tu sentido del humor único", icon: "fa-masks-theater", type: "card-cream", span: "col-span-2 row-span-1", text: "Tienes un sentido del humor tan especial que logra sacarme una sonrisa incluso en mis días más grises. Adoro tus ocurrencias, tus chistes tontos que solo tú festejas, tus imitaciones y las muecas que haces para hacerme reír. Tienes el don natural de alegrar cualquier ambiente y de convertir un momento ordinario en una fiesta de alegría. Gracias por no dejar que la vida nos tome demasiado en serio y por recordarme la importancia de sonreír." },
+            { day: 20, title: "Cuatro días para la magia de Navidad", icon: "fa-tree", type: "card-gold", span: "col-span-1 row-span-1", text: "Estamos a solo cuatro días de Navidad y siento que este año el mejor regalo ya lo tengo conmigo y eres tú. Ningún obsequio bajo el árbol se compara con la bendición de tener tu amor, tu complicidad y tu compañía. Estos días de adviento me han servido para darme cuenta de lo inmensamente afortunada que soy al compartir mi vida con alguien tan especial. Gracias por hacer que cada día de diciembre tenga un brillo y un sentido totalmente diferente." },
+            { day: 21, title: "La complicidad que nos une", icon: "fa-handshake", type: "card-red", span: "col-span-1 row-span-1", text: "Lo que tenemos tú y yo es algo raro y hermoso: una complicidad inquebrantable. Nos basta una sola mirada al otro lado de la habitación para saber exactamente qué estamos pensando o sintiendo. Somos un equipo perfecto, un bloque unido ante cualquier adversidad. Contigo no necesito fingir ni esconderme; me conoces por dentro y por fuera, con mis virtudes y mis defectos, y aun así me amas tal como soy. Gracias por ser mi cómplice incondicional." },
+            { day: 22, title: "Tu sensibilidad y ternura secreta", icon: "fa-dove", type: "card-green", span: "col-span-1 row-span-2", text: "A veces los hombres cargan con el peso de tener que ser fuertes todo el tiempo, pero para mí, tu lado más vulnerable y tierno es el más hermoso de todos. Me encanta cuando te abres conmigo, cuando me compartes tus miedos, tus sueños más íntimos y tus lágrimas si es necesario. Ver esa faceta tuya me hace sentir que confías plenamente en mí. Gracias por mostrarme tu verdadero ser, sin corazas ni defensas. Te amo en todas tus formas." },
+            { day: 23, title: "La víspera de un amor eterno", icon: "fa-mistletoe", type: "card-cream", span: "col-span-1 row-span-1", text: "Mañana es Nochebuena y hoy mi corazón late con una emoción muy particular. Repaso mentalmente todo este año a tu lado y solo siento gratitud infinita hacia la vida por habernos cruzado. Hemos reído, hemos crecido, nos hemos abrazado fuerte y hemos construido un amor fuerte y sincero. Estar a tu lado en estas fechas navideñas es lo único que pido. Eres mi hogar, mi paz y mi alegría más bonita. Gracias por este año tan increíble a tu lado." },
+            { day: 24, title: "Feliz Navidad, mi amor eterno", icon: "fa-gifts", type: "card-gold", span: "col-span-2 row-span-1 font-bold", text: "¡Llegó el día 24! Feliz Navidad, mi vida entera. Hemos abierto la última casilla de este calendario, pero ten por seguro que esto es apenas el comienzo de todas las historias hermosas que nos quedan por escribir juntos. Gracias por cada carta, por cada sonrisa, por cada abrazo y por ser el novio más maravilloso del universo. Te amo con el alma, con el cuerpo y con cada latido de mi corazón. Que esta Navidad nos encuentre más unidos que nunca y que sean muchísimas navidades más compartiendo nuestro amor. ¡Te amo con locura!" }
+        ];
+
+        let currentActiveDay = 1;
+
+        // Abrir calendario desde el sobre inicial
+        function openCalendar() {
+            const welcome = document.getElementById('welcome-screen');
+            const mainApp = document.getElementById('main-app');
+
+            welcome.classList.add('opacity-0');
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                mainApp.classList.remove('pointer-events-none');
+                mainApp.classList.remove('opacity-0');
+                renderGrid();
+            }, 700);
+        }
+
+        // Renderizar cuadrícula asimétrica estilo scrapbook
+        function renderGrid() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            // Fecha actual del sistema (en diciembre se abrirán automáticamente los días transcurridos, si es antes o fuera de diciembre, respeta el bloqueo)
+            const now = new Date();
+            const currentMonth = now.getMonth() + 1; // 12 es Diciembre
+            const currentDate = now.getDate();
+
+            adventCards.forEach((item) => {
+                let isLocked = false;
+                // Bloqueado si no es diciembre o si el día es mayor a la fecha actual
+                if (currentMonth < 12 || (currentMonth === 12 && currentDate < item.day)) {
+                    isLocked = true;
+                }
+
+                const card = document.createElement('div');
+                card.className = `relative group rounded-2xl p-4 flex flex-col justify-between items-center cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 ${item.type} ${item.span}`;
+
+                card.innerHTML = `
+                    <div class="w-full flex justify-between items-center text-xs opacity-90">
+                        <span class="font-bold tracking-wider">DÍA</span>
+                        ${isLocked ? '<i class="fas fa-lock text-sm bg-black/20 p-1.5 rounded-full"></i>' : `<i class="fas ${item.icon} text-lg opacity-80"></i>`}
+                    </div>
+                    <div class="text-3xl md:text-4xl font-extrabold font-script my-auto">
+                        ${item.day}
+                    </div>
+                    <div class="w-full text-center">
+                        <span class="text-[10px] md:text-xs uppercase tracking-widest font-medium bg-black/10 px-2.5 py-0.5 rounded-full">
+                            ${isLocked ? 'Bloqueado' : 'Abrir carta'}
+                        </span>
+                    </div>
+                `;
+
+                card.onclick = () => {
+                    if (isLocked) {
+                        showLockedModal(item.day);
+                    } else {
+                        openLetterModal(item.day);
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Mostrar modal de carta emotiva
+        function openLetterModal(dayNum) {
+            currentActiveDay = dayNum;
+            const data = adventCards.find(d => d.day === dayNum);
+            if (!data) return;
+
+            document.getElementById('modal-day-num').innerText = data.day;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-text').innerText = data.text;
+
+            document.getElementById('letter-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('letter-modal').classList.add('hidden');
+        }
+
+        // Mostrar modal de bloqueo exacto
+        function showLockedModal(dayNum) {
+            document.getElementById('locked-day-title').innerText = `${dayNum} de diciembre`;
+            document.getElementById('locked-subtitle').innerText = `Vuelve el ${dayNum} de diciembre`;
+            document.getElementById('locked-modal').classList.remove('hidden');
+        }
+
+        function closeLockedModal() {
+            document.getElementById('locked-modal').classList.add('hidden');
+        }
+
+        // Navegar entre días desde el modal abierto
+        function navigateDay(direction) {
+            let newDay = currentActiveDay + direction;
+            if (newDay < 1) newDay = 24;
+            if (newDay > 24) newDay = 1;
+            openLetterModal(newDay);
+        }
+
+        // Cerrar modales al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const letterModal = document.getElementById('letter-modal');
+            const lockedModal = document.getElementById('locked-modal');
+            if (event.target === letterModal) closeModal();
+            if (event.target === lockedModal) closeLockedModal();
+        }
+    </script>
+</body>
+</html>
